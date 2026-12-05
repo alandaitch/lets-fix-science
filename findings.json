@@ -1,11 +1,11 @@
 {
-  "snapshot_utc": "2026-12-04T23:25:49.430730+00:00",
-  "exported_utc": "2026-12-04T23:26:35.085702+00:00",
-  "count": 297,
+  "snapshot_utc": "2026-12-05T23:25:45.941379+00:00",
+  "exported_utc": "2026-12-05T23:26:31.425596+00:00",
+  "count": 312,
   "total_audited": 320,
   "pending_initial_sends": 0,
   "uncertain_initial_sends": 1,
-  "sent_awaiting_ten_days": 22,
+  "sent_awaiting_ten_days": 7,
   "method_note": "Independent AI-assisted audit. Observations are bounded and not editorial rulings.",
   "cases": [
     {
@@ -16637,6 +16637,638 @@
       },
       "error_type_label": "Mathematical claims and assumptions",
       "included_in_citation_reach": true
+    },
+    {
+      "id": "L320011",
+      "title": "Flora: Low-Rank Adapters Are Secretly Gradient Compressors",
+      "error_type": "theory",
+      "journal": "ICML2024, PMLR235",
+      "publication_date": "2024-07-21",
+      "doi": "",
+      "source_url": "https://proceedings.mlr.press/v235/hao24a.html",
+      "area": "Unclassified",
+      "severity": "Medium",
+      "study_claim": "Accumulated gradients justify Flora's compression approximations.",
+      "observation": "Bounded gradient prefix sums do not bound accumulated cross-products. An alternating scalar sequence falsifies Theorem2.1 after four steps and makes the term discarded by Observation2.2 comparable.",
+      "consequence": "Omitted terms can grow even for alternating gradients with bounded partial sums.",
+      "citation_count": 138,
+      "citation_source": "OpenAlex",
+      "citation_url": "https://openalex.org/W4391591528",
+      "citations_as_of": "2026-11-25",
+      "location": "Theorem2.1; Observation2.2; AppendixA LemmaA2, Equations42-48",
+      "evidence": [
+        "Let A0=1,B0=0,eta=.1,G_t=(-1)^t. Gradient prefix sums are zero or one.",
+        "Equations5-6 give A_(2k)=(1-eta²)^k and B_(2k)=0.",
+        "At T4, |f_A|=.199, exceeding the theorem bound .1010101.",
+        "LemmaA2 cross-product sum is -2 at four steps, whose norm2 exceeds L²=1.",
+        "At late odd steps, the discarded-to-retained magnitude ratio tends to1."
+      ],
+      "limits": [
+        "This is an exact synthetic mathematical counterexample, not an experimental rerun.",
+        "Reported FLORA benchmarks and direct random-projection implementation are not refuted.",
+        "The sequence uses time-varying linear losses permitted by the stated theorem.",
+        "A stronger control on gradient variation or cumulative squared gradients could repair the argument."
+      ],
+      "response_status": "No scientific response recorded",
+      "public_journal_correction": "Unverified",
+      "original_wording": {
+        "study_claim": "Las acumulaciones de gradientes justifican las aproximaciones de compresión de Flora.",
+        "consequence": "Pueden crecer términos omitidos incluso para gradientes alternantes cuyas sumas permanecen acotadas."
+      },
+      "error_type_label": "Mathematical claims and assumptions",
+      "included_in_citation_reach": true
+    },
+    {
+      "id": "L320012",
+      "title": "Behavioral origin of sound-evoked activity in mouse visual cortex",
+      "error_type": "dependent-samples",
+      "journal": "Nature Neuroscience",
+      "publication_date": "2023-01-09",
+      "doi": "10.1038/s41593-022-01227-x",
+      "source_url": "https://www.nature.com/articles/s41593-022-01227-x",
+      "area": "Unclassified",
+      "severity": "Medium",
+      "study_claim": "Bilateral recordings support a behavioral origin for sound-evoked activity.",
+      "observation": "Extended Data Fig6b treats twelve nested bilateral recordings as independent in a signed-rank test. They comprise six sessions from three mice. Exact animal-level inference has minimum two-sided P=.25.",
+      "consequence": "With three animals, that exact between-mouse contrast cannot reach significance at 5%.",
+      "citation_count": 122,
+      "citation_source": "OpenAlex",
+      "citation_url": "https://openalex.org/W4313830768",
+      "citations_as_of": "2026-11-25",
+      "location": "Extended Data Fig6b; official plotSubspaceOverlap.m line158; loadData_paper.m ephysTransec branch",
+      "evidence": [
+        "Caption reports P=.00048 for12recordings across3mice.",
+        "Official loadData_paper lists4,2,6recordings from mice3,7,8. These are2,1,3bilateral sessions.",
+        "P.nMice=numel(db) counts recordings; plotSubspaceOverlap passes the12values directly to signrank.",
+        "The minimum exact two-sided P for12nonzero differences is2/2^12=.00048828125.",
+        "For6sessions the minimum is.03125; for3mice it is.25.",
+        "If the reported value is the exact12-pair result, all differences share a sign, preserving direction under aggregation."
+      ],
+      "limits": [
+        "No effect magnitude or intracluster correlation was reconstructed; the large raw archive was not downloaded.",
+        "Recording-level descriptions remain valid; animal-level generalization requires clustered inference.",
+        "Direction is preserved if the published exact P reflects all12same-sign differences.",
+        "The broader paper also has independent evidence from8intact mice.",
+        "This finding affects an extended-data replication, not the whole behavioral-origin conclusion."
+      ],
+      "response_status": "No scientific response recorded",
+      "public_journal_correction": "Unverified",
+      "original_wording": {
+        "study_claim": "Los registros bilaterales respaldan el origen conductual de la actividad evocada por sonidos.",
+        "consequence": "Tres animales no permiten alcanzar significación al 5 % mediante ese contraste exacto entre ratones."
+      },
+      "error_type_label": "Dependent observations treated as independent",
+      "included_in_citation_reach": true
+    },
+    {
+      "id": "L320013",
+      "title": "Region-selective control of the thalamic reticular nucleus via cortical layer 5 pyramidal cells",
+      "error_type": "dependent-samples",
+      "journal": "Nature Neuroscience",
+      "publication_date": "2022-12-22",
+      "doi": "10.1038/s41593-022-01217-z",
+      "source_url": "https://www.nature.com/articles/s41593-022-01217-z",
+      "area": "Unclassified",
+      "severity": "Medium",
+      "study_claim": "Current comparisons distinguish thalamic control by region and cell type.",
+      "observation": "Figure4e estimates a population NMDA/AMPA difference using four L6 cells from one animal. Figure4d decay precision also changes under mouse-level aggregation; several other differences remain significant or strengthen.",
+      "consequence": "Four cells from one animal cannot estimate population variability in that ratio.",
+      "citation_count": 64,
+      "citation_source": "OpenAlex",
+      "citation_url": "https://openalex.org/W4312115034",
+      "citations_as_of": "2026-11-25",
+      "location": "Figure4e NMDA/AMPA ratio and Figure4d EPSC decay; official Figure_4.xlsx",
+      "evidence": [
+        "Figure4e discloses four L5 cells from four mice and four L6 cells from one mouse.",
+        "Source worksheet E109:E116 reproduces cell-level Welch P=.0198774.",
+        "L6 between-animal variability cannot be estimated from one animal.",
+        "Supplied mouse IDs allow aggregation of Figure4d cells: decay Welch P=.0414308 becomes.132467.",
+        "Other mouse-mean Welch results remain significant: rise.019345, latency.001150, capacitance.008934."
+      ],
+      "limits": [
+        "The single L6 animal supports a descriptive observation, not estimation of L6 animal-to-animal variability.",
+        "Mouse-mean Welch tests are one defensible reanalysis, not the only hierarchical model.",
+        "Rise, latency and capacitance differences remain significant; two become more significant.",
+        "The anatomical discovery and overall existence of the pathway are not refuted.",
+        "No claim of absent biological effect follows from the decay P value."
+      ],
+      "response_status": "No scientific response recorded",
+      "public_journal_correction": "Unverified",
+      "original_wording": {
+        "study_claim": "La comparación de corrientes distingue el control talámico por regiones y tipos celulares.",
+        "consequence": "Cuatro células de un animal no estiman la variación poblacional de ese cociente."
+      },
+      "error_type_label": "Dependent observations treated as independent",
+      "included_in_citation_reach": true
+    },
+    {
+      "id": "L320014",
+      "title": "The neurons that restore walking after paralysis",
+      "error_type": "dependent-samples",
+      "journal": "Nature",
+      "publication_date": "2022-11-09",
+      "doi": "10.1038/s41586-022-05385-7",
+      "source_url": "https://www.nature.com/articles/s41586-022-05385-7",
+      "area": "Unclassified",
+      "severity": "Medium",
+      "study_claim": "Spatial profiles distinguish groups during recovery of walking after paralysis.",
+      "observation": "Extended Data 15h derives extreme precision from 2,952 autocorrelated spatial positions despite four versus three animals. Exact animal-level inference gives P=.05714, while Welch remains significant. Figure 4c also prints a P value incompatible with its t statistic and sample size.",
+      "consequence": "The exact animal-level comparison gives p≈0.057. The Welch test remains significant.",
+      "citation_count": 354,
+      "citation_source": "OpenAlex",
+      "citation_url": "https://openalex.org/W4308620605",
+      "citations_as_of": "2026-11-25",
+      "location": "Extended Data Figure15h reticulospinal projection profile; supporting Figure4c P-value inconsistency",
+      "evidence": [
+        "Extended Data 15h reports W=2008248 and P<1e-15 from three versus four mice.",
+        "Testing 2952 points from each rounded group-mean profile reproduces W approximately: U=2008228.",
+        "Adjacent profile positions have lag-1 correlations exceeding .9998.",
+        "Animal means preserve complete group separation; exact two-sided rank-sum P=2/35=.0571429.",
+        "Mouse-level Welch P=.0219731 remains significant. A prespecified one-sided exact test could also remain significant.",
+        "Figure4c source data give paired t=5.33718, df=3, P=.0128588, versus printed P=.0013."
+      ],
+      "limits": [
+        "All ablated mouse means remain below all controls.",
+        "Mouse-level Welch remains significant; the nonparametric two-sided result is constrained by seven animals.",
+        "Animal means provide one sensitivity analysis, not a unique functional-data model.",
+        "The 20-unit discrepancy from printed W is compatible with rounded source profiles.",
+        "Figure4c remains significant under the reported parametric test after correcting P.",
+        "Independent behavioral and mechanistic experiments preserve broader support; clinical efficacy is not evaluated here."
+      ],
+      "response_status": "No scientific response recorded",
+      "public_journal_correction": "Unverified",
+      "original_wording": {
+        "study_claim": "Los perfiles espaciales distinguen grupos en la restauración de la marcha tras parálisis.",
+        "consequence": "El contraste exacto entre animales da p≈0,057. El contraste de Welch conserva significación."
+      },
+      "error_type_label": "Dependent observations treated as independent",
+      "included_in_citation_reach": true
+    },
+    {
+      "id": "L320015",
+      "title": "APOLLO: SGD-like Memory, AdamW-level Performance",
+      "error_type": "theory",
+      "journal": "Proceedings of Machine Learning and Systems 7 (MLSys 2025)",
+      "publication_date": "2025",
+      "doi": "",
+      "source_url": "https://proceedings.mlsys.org/paper_files/paper/2025/hash/437bc4ccafd3fc6d4289bd10940be42b-Abstract-Conference.html",
+      "area": "Unclassified",
+      "severity": "Medium",
+      "study_claim": "The scaling guarantee justifies approximating coordinate-specific adaptations of the Adam optimizer.",
+      "observation": "The main scaling guarantee concerns coordinate-wise Adam variances. Its proof introduces an averaged-variance surrogate without controlling approximation error. Fixed two-step gradients satisfy the invoked JL events yet violate the actual quotient bound.",
+      "consequence": "Controlling average variance leaves the approximation error for some coordinates uncontrolled.",
+      "citation_count": 75,
+      "citation_source": "Semantic Scholar",
+      "citation_url": "https://www.semanticscholar.org/paper/bfcbda76538cfafeba164fc314f13026c264d908",
+      "citations_as_of": "2026-11-25",
+      "location": "Equation9, TheoremA.4 and AppendixA.1.5; actual versus averaged-variance quotient",
+      "evidence": [
+        "Equation6 defines the actual coordinate-wise Adam scaling quotient. Equation9 and TheoremA.4 assert a probability bound without a coordinate-uniformity hypothesis.",
+        "AppendixA.1.5 explicitly replaces variance coordinates by their average inside the proof, thereby changing the estimator.",
+        "For equal blocks A,B and G1=100*1_A+1_B, G2=-90*1_A+1_B, beta1=.9 and beta2=.999, first moments cancel on A while second moments remain large.",
+        "Dimensions m=n=4096,r=1024 satisfy the rank condition for epsilon=.25,delta=.01,t=2.",
+        "All 100000 seeded Gaussian trials satisfy the checked JL events and violate both actual scaling formulas. Root's ten independent dense-matrix trials confirm the failure and show the averaged surrogate remains within bounds.",
+        "For fixed finite rank and almost every P, increasing block-A amplitude drives s_R/s to zero. The positive lower bound therefore fails with probability approaching one."
+      ],
+      "limits": [
+        "The averaged-variance substitution is explicitly acknowledged inside the proof; the problem is its absent error control and unconditional theorem statement.",
+        "The counterexample does not refute the averaged-variance surrogate.",
+        "The synthetic calculation does not reproduce or invalidate reported training benchmarks, memory savings or throughput.",
+        "Both gradients are fixed independently of the random projection.",
+        "Square dimensions avoid relying on the separate rectangular-dimension notation issue."
+      ],
+      "response_status": "No scientific response recorded",
+      "public_journal_correction": "Unverified",
+      "original_wording": {
+        "study_claim": "La garantía de escala justifica aproximar las adaptaciones por coordenada del optimizador Adam.",
+        "consequence": "Controlar la varianza promedio deja sin controlar el error de ciertas coordenadas."
+      },
+      "error_type_label": "Mathematical claims and assumptions",
+      "included_in_citation_reach": true
+    },
+    {
+      "id": "L320016",
+      "title": "Conformal Risk Control",
+      "error_type": "theory",
+      "journal": "International Conference on Learning Representations 2024",
+      "publication_date": "2024",
+      "doi": "",
+      "source_url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/f3549ef9b5ff520a7e41ff3cc306ab2b-Abstract-Conference.html",
+      "area": "Unclassified",
+      "severity": "Medium",
+      "study_claim": "The conformal procedure has a universal lower bound on expected risk.",
+      "observation": "Theorem2's universal non-conservativeness lower bound omits a lower-boundary crossing condition. An admissible continuous-jump loss family has expected risk below .01 while the theorem requires at least .31818.",
+      "consequence": "Actual risk can fall below that bound. The upper guarantee is a separate result.",
+      "citation_count": 352,
+      "citation_source": "OpenAlex",
+      "citation_url": "https://openalex.org/W4290055968",
+      "citations_as_of": "2026-11-25",
+      "location": "Section2.2 Theorem2, Section1.1 and AppendixE lower-bound proof",
+      "evidence": [
+        "Use Lambda=[0,1], iid Z~Uniform(-99,1), L(lambda)=1{Z>lambda}, n=10, alpha=1/2 and B=1.",
+        "Losses are nonnegative, nonincreasing, right-continuous, with no atom at any fixed jump location. At lambda_max loss is zero; B=1 is a tight essential bound.",
+        "Every selected threshold has independent-test risk at most .01. Theorem2 requires at least alpha-2B/(n+1)=7/22=.31818.",
+        "Root's exact rational order-statistic integration gives expected risk .00999999995948.",
+        "The proof uses a jump-size bound even when the corrected empirical risk is already feasible at the lower domain boundary.",
+        "The gap remains order one as n increases, contradicting the stated universal O(1/n) conservativeness claim."
+      ],
+      "limits": [
+        "Theorem1's upper risk-control guarantee is unaffected.",
+        "The calculation is an exact mathematical counterexample, not a reanalysis of empirical benchmarks.",
+        "A lower-boundary crossing or full-range condition can exclude the counterexample.",
+        "The authors' March2026 book uses full-range endpoint assumptions for a separate upper-bound formulation; it does not discuss this lower-bound defect.",
+        "The known correction about optimality of constant2 is a different issue."
+      ],
+      "response_status": "No scientific response recorded",
+      "public_journal_correction": "Unverified",
+      "original_wording": {
+        "study_claim": "El procedimiento conformal tiene una cota inferior universal sobre el riesgo esperado.",
+        "consequence": "El riesgo real puede quedar por debajo de esa cota. La garantía superior sigue separada."
+      },
+      "error_type_label": "Mathematical claims and assumptions",
+      "included_in_citation_reach": true
+    },
+    {
+      "id": "L320017",
+      "title": "The Expressive Power of Low-Rank Adaptation",
+      "error_type": "theory",
+      "journal": "International Conference on Learning Representations 2024",
+      "publication_date": "2024",
+      "doi": "",
+      "source_url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/154926e0b66e2b2a8c1120852f31a12d-Abstract-Conference.html",
+      "area": "Unclassified",
+      "severity": "Medium",
+      "study_claim": "Low-rank adaptation has an expressive advantage over tuning the final layer alone.",
+      "observation": "The highlighted comparison against final-layer tuning fails on Section3's bounded input domain. A continuous iid frozen first layer can be invertible and fully active on that domain; tuning only its final layer exactly recovers the target.",
+      "consequence": "On some allowed domains, adjusting the output alone already reproduces the function in question.",
+      "citation_count": 157,
+      "citation_source": "OpenAlex",
+      "citation_url": "https://openalex.org/W4387994502",
+      "citations_as_of": "2026-11-25",
+      "location": "Section3.3 Lemma4 and final-layer comparison, relative to Section3's bounded X; AppendixE.4",
+      "evidence": [
+        "Section3 explicitly restricts input space X to be bounded. Its LoRA exactness guarantee concerns equality on X.",
+        "Fix D=L=2, X=[1,2]^2, target ReLU(x), and zero biases. Draw all first-layer entries iid Uniform(1,2).",
+        "The first ReLU is active throughout X, and the first matrix is invertible almost surely.",
+        "Changing only the final matrix to the inverse gives ReLU(W1^-1 ReLU(W1x))=x on all X.",
+        "This contradicts the bounded-domain impossibility comparison. If Lemma4 means global inequality instead, it does not establish the comparison with a guarantee restricted to X.",
+        "Root independently verified an exact rational matrix example and 1000 fresh iid draws."
+      ],
+      "limits": [
+        "The example establishes equality on X, not globally on all R^D.",
+        "A global interpretation may avoid directly refuting Lemma4, but cannot justify the claimed bounded-domain superiority.",
+        "The main constructive LoRA expressivity theorems remain unchallenged.",
+        "The synthetic calculation is not a rerun or refutation of optimization benchmarks.",
+        "No claim is made that final-layer tuning generally matches LoRA on practical tasks."
+      ],
+      "response_status": "No scientific response recorded",
+      "public_journal_correction": "Unverified",
+      "original_wording": {
+        "study_claim": "La adaptación de rango bajo aventaja expresivamente al ajuste exclusivo de la capa final.",
+        "consequence": "En ciertos dominios admitidos, ajustar sólo la salida ya reproduce la función considerada."
+      },
+      "error_type_label": "Mathematical claims and assumptions",
+      "included_in_citation_reach": true
+    },
+    {
+      "id": "L320018",
+      "title": "Transformers Learn to Achieve Second-Order Convergence Rates for In-Context Linear Regression",
+      "error_type": "implementation",
+      "journal": "Advances in Neural Information Processing Systems 2024",
+      "publication_date": "2024",
+      "doi": "10.52202/079017-3132",
+      "source_url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/b2d4051f03a7038a2771dfbbe5c7b54e-Abstract-Conference.html",
+      "area": "Unclassified",
+      "severity": "Medium",
+      "study_claim": "The Newton comparison supports second-order convergence in transformers.",
+      "observation": "Equation5 initializes its central Newton comparator exactly at a nonconvergent boundary. The released code uses a different stable initialization; published moment coefficients also disagree with the recurrence.",
+      "consequence": "The published initialization can prevent convergence. The release uses a different, stable initialization.",
+      "citation_count": 99,
+      "citation_source": "OpenAlex",
+      "citation_url": "https://openalex.org/W4415796413",
+      "citations_as_of": "2026-11-25",
+      "location": "Equation5; Section5 moment expansion; AppendixB.3 Equations37–39; official src/models.py lines513–520 and547–550",
+      "evidence": [
+        "Equation5 uses M0=alpha*S, alpha=2/||SS^T||_2, and M_next=2M-MSM.",
+        "On the top nonzero eigenmode of any PSD S, q=lambda*m begins at2, then becomes0 permanently.",
+        "For the positive-definite scalar S=1, the iterates are exactly2,0,0,..., never the inverse1.",
+        "Official code at c99333c5fabfb41f2d51891b4f321030d4174bb9 uses alpha=1/torch.linalg.norm(S@S.T), a reciprocal Frobenius initialization.",
+        "The printed M1 coefficient -4*alpha^2*S^3 should be -alpha^2*S^3 under the stated recurrence.",
+        "Root reproduced the failure with exact rational arithmetic and verified PyTorch default norm semantics against official documentation."
+      ],
+      "limits": [
+        "Theorem5.1 allows some alpha>0, so its existence construction survives.",
+        "The released code uses a stable different initialization; its reported experimental results are not refuted.",
+        "The counterexample is exact and synthetic, not a rerun of the trained Transformer experiments.",
+        "A corrected initialization may preserve all empirical comparisons."
+      ],
+      "response_status": "No scientific response recorded",
+      "public_journal_correction": "Unverified",
+      "original_wording": {
+        "study_claim": "La comparación con Newton respalda convergencia de segundo orden en transformadores.",
+        "consequence": "La inicialización publicada puede impedir convergencia, mientras el código utiliza otra estable."
+      },
+      "error_type_label": "Code and algorithm implementation",
+      "included_in_citation_reach": true
+    },
+    {
+      "id": "L320019",
+      "title": "FOSI: Hybrid First and Second Order Optimization",
+      "error_type": "theory",
+      "journal": "International Conference on Learning Representations 2024",
+      "publication_date": "2024",
+      "doi": "",
+      "source_url": "https://openreview.net/forum?id=NvbeD9Ttkx",
+      "area": "Unclassified",
+      "severity": "Medium",
+      "study_claim": "The hybrid FOSI optimizer guarantees the stated convergence rate under its assumptions.",
+      "observation": "Lemma2's universal convergence rate omits a uniform lower bound on BaseOpt's preconditioner. Positive definiteness and a one-sided upper bound allow a smooth convex quadratic counterexample with divergent iterates.",
+      "consequence": "An allowed convex quadratic can yield divergent iterates when the preconditioner degenerates.",
+      "citation_count": 3,
+      "citation_source": "OpenAlex",
+      "citation_url": "https://openalex.org/W4321277318",
+      "citations_as_of": "2026-11-25",
+      "location": "Section3.5 Lemma2 and AppendixA.5, especially the claimed uniform upper bound on q",
+      "evidence": [
+        "Lemma2 requires a positive definite diagonal BaseOpt preconditioner and an upper bound, but no uniform lower bound.",
+        "Use f(theta)=theta_1^2+0.5*sum(theta_j^2,j>=2) in128 dimensions, start e_2, and exactly select the top e_1 Hessian mode.",
+        "Set P_t=t^(-3/2)I and eta_t=(1/4)t^(-3/4). All stated smoothness, noise, Hessian and preconditioner assumptions hold.",
+        "The active complementary coordinate follows y_(t+1)=(1-t^(3/4)/4)y_t.",
+        "No integer factor is zero, since that would require t^3=256. Fromt28 onward each factor is below-2, proving divergence.",
+        "AppendixA.5 incorrectly obtains a uniform upper bound on P_t^-1 from pointwise positive definiteness.",
+        "Root independently checked90-digit arithmetic and embedded the example so k+l is much smaller than the ambient dimension."
+      ],
+      "limits": [
+        "The counterexample uses an admissible time-varying BaseOpt, not the specific safeguarded optimizers used in benchmarks.",
+        "No benchmark was rerun or shown to diverge.",
+        "The deterministic spectral decomposition is not refuted.",
+        "Adding a uniform lower bound on BaseOpt's preconditioner can repair this objection.",
+        "The paper already discusses damping; that observation is supplementary rather than a separate novel finding."
+      ],
+      "response_status": "No scientific response recorded",
+      "public_journal_correction": "Unverified",
+      "original_wording": {
+        "study_claim": "El optimizador híbrido FOSI garantiza la tasa de convergencia bajo los supuestos indicados.",
+        "consequence": "Una cuadrática convexa permitida puede producir iteraciones divergentes si el precondicionador se degenera."
+      },
+      "error_type_label": "Mathematical claims and assumptions",
+      "included_in_citation_reach": true
+    },
+    {
+      "id": "L320020",
+      "title": "Fine-Tuning Language Models with Just Forward Passes",
+      "error_type": "theory",
+      "journal": "Advances in Neural Information Processing Systems 2023, Oral",
+      "publication_date": "2023",
+      "doi": "10.52202/075280-2308",
+      "source_url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/a627810151be4d13f907ac898ff7e948-Abstract-Conference.html",
+      "area": "Unclassified",
+      "severity": "Medium",
+      "study_claim": "Effective curvature allows fewer perturbations in forward-pass fine-tuning.",
+      "observation": "Theorems1 and2 omit an additive curvature floor in their perturbation-count scaling. The stated gamma=Theta(r/n) cannot hold uniformly; a rank-one quadratic forces gamma>=1 even when n/r grows.",
+      "consequence": "At rank one, adding perturbations does not ensure the stated uniform reduction.",
+      "citation_count": 596,
+      "citation_source": "OpenAlex",
+      "citation_url": "https://openalex.org/W7133241261",
+      "citations_as_of": "2026-11-25",
+      "location": "Section4.1 Theorem1 and Corollary1; AppendixG Theorem2 and per-step proofs",
+      "evidence": [
+        "For L(theta)=theta_1^2/2 in any dimension, ell=r=1 and the local effective-rank assumption holds globally.",
+        "Uniform sphere perturbations of radius sqrt(d) have E[z_1^4]=3d/(d+2).",
+        "The exact expected loss change forces gamma>=1+2(d-1)/(n(d+2)).",
+        "With n=d tending to infinity, the necessary gamma tends1 while r/n tends0, contradicting uniform Theta(r/n).",
+        "The Gaussian analogue likewise requires a constant floor; its exponentially small remainder cannot supply that floor.",
+        "The paper's proofs already derive1+(dr+d-2)/(n(d+2)) and1+(r+1)/n, respectively."
+      ],
+      "limits": [
+        "The error concerns uniform scaling when n/r grows; assuming n=O(r) repairs this specific objection.",
+        "The correction preserves dimension independence and the core MeZO method.",
+        "Main experiments use n=1; AppendixA also includes n=4/16 and scheduled-n ablations.",
+        "No experimental table, memory result or reported speedup is numerically refuted.",
+        "Lemma3 already uses the corrected1+r/n factor."
+      ],
+      "response_status": "No scientific response recorded",
+      "public_journal_correction": "Unverified",
+      "original_wording": {
+        "study_claim": "La curvatura efectiva permite reducir perturbaciones durante el ajuste mediante pasadas hacia adelante.",
+        "consequence": "Con rango uno, aumentar perturbaciones no garantiza la reducción uniforme anunciada."
+      },
+      "error_type_label": "Mathematical claims and assumptions",
+      "included_in_citation_reach": true
+    },
+    {
+      "id": "L320021",
+      "title": "RePO: Understanding Preference Learning Through ReLU-Based Optimization",
+      "error_type": "theory",
+      "journal": "Advances in Neural Information Processing Systems 2025",
+      "publication_date": "2025",
+      "doi": "10.52202/085713-1390",
+      "source_url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/3b7db05c0e383518d789b6e93131f1f0-Abstract-Conference.html",
+      "area": "Unclassified",
+      "severity": "Medium",
+      "study_claim": "A convex surrogate preserves optimal preference-learning solutions.",
+      "observation": "Corollary4.3 incorrectly extends a valid scalar convex-envelope result to preservation of predictor-risk minimizers and optimization convergence. A bounded affine model gives surrogate-optimal0-1 risk0.9 when0.1 is feasible.",
+      "consequence": "A surrogate-optimal predictor can have risk 0.9 when another predictor achieves 0.1.",
+      "citation_count": 7,
+      "citation_source": "OpenAlex",
+      "citation_url": "https://openalex.org/W7197030148",
+      "citations_as_of": "2026-11-25",
+      "location": "Corollary4.3 Equation18, AppendixC.3 and the subsequent claimed gradient-optimization guarantee",
+      "evidence": [
+        "Theorem4.2's scalar bounded-interval envelope and Equation19's scalar minimizers are correct.",
+        "For D=R allowed by Corollary4.3, every finite convex underestimator of I(x<0) is constant; the envelope is0.",
+        "Thus the unrestricted envelope argmin isR, while the original scalar argmin is[0,infinity).",
+        "For theta in[-.1,.1], use margins theta and-100theta-1 with probabilities.9/.1, all inD=[-11,9].",
+        "The average pointwise ReLU envelope uniquely minimizes at theta=-.01, with0-1 risk.9; the0-1 minimum is.1 at theta>=0.",
+        "The actual positive-threshold loss with gamma=.5 also minimizes at a parameter giving risk.9.",
+        "Exact rational arithmetic and independent review reproduce the mismatch; convexifying pointwise does not preserve coupled-risk minimizers."
+      ],
+      "limits": [
+        "Theorem4.2 and Equation19 remain correct on their bounded scalar domain.",
+        "The bounded counterexample uses a shared affine hypothesis class; independently tunable realizable margins are a different setting.",
+        "No benchmark, model ranking or empirical filtering behavior is refuted.",
+        "The counterexample invalidates the general optimality inference rather than claiming RePO is practically useless."
+      ],
+      "response_status": "Correction announced",
+      "public_journal_correction": "Unverified",
+      "original_wording": {
+        "study_claim": "La sustitución convexa conserva las soluciones óptimas de aprendizaje de preferencias.",
+        "consequence": "El predictor óptimo sustituto puede alcanzar riesgo 0,9 cuando otro predictor logra 0,1."
+      },
+      "error_type_label": "Mathematical claims and assumptions",
+      "included_in_citation_reach": true
+    },
+    {
+      "id": "L320022",
+      "title": "AdaRankGrad: Adaptive Gradient Rank and Moments for Memory-Efficient LLMs Training and Fine-Tuning",
+      "error_type": "theory",
+      "journal": "International Conference on Learning Representations 2025",
+      "publication_date": "2025",
+      "doi": "",
+      "source_url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/fe99ca7c293fe083c8fe7e85dce2f814-Abstract-Conference.html",
+      "area": "Unclassified",
+      "severity": "Medium",
+      "study_claim": "The gradient of the layer tends asymptotically to rank one.",
+      "observation": "The central asymptotic rank-one lemma fails when the smallest eigenspace contains a higher-rank gradient. A reversible linear squared-loss layer preserves two equal nonzero singular values indefinitely despite a strict gap between distinct eigenvalues.",
+      "consequence": "Two equally important directions can persist, weakening the case for compression to one.",
+      "citation_count": 23,
+      "citation_source": "OpenAlex",
+      "citation_url": "https://openalex.org/W4404308019",
+      "citations_as_of": "2026-11-25",
+      "location": "Lemma1 Asymptotically rank-one, abstract and Section3 motivation; AppendixB.1 Equation3",
+      "evidence": [
+        "Take a single reversible linear layer W:R^3->R^2, squared loss with input covariance C=diag(1,1,2), W0=[I2|0], eta=1/4.",
+        "The signed descent gradients have the required constant form G=A-BWC with A=0 and B=I.",
+        "S=C tensor I2 has two smallest distinct eigenvalues1<2, and the stepsize is safely stable.",
+        "The exact trajectory is G_t=-(3/4)^t[I2|0]. Its two singular values remain equal, so kappa(t)=1/2 forever.",
+        "No C0>1 can make this constant residual O(C0^-t).",
+        "AppendixB.1 Equation3 confuses the largest rank-one coefficient with the norm of the whole minimum-eigenspace component.",
+        "Root extended the construction to m rows, giving kappa(t)=1-1/m and persistent full row rank."
+      ],
+      "limits": [
+        "This disproves the universal structural lemma, not the observed gradient spectra of the trained language models.",
+        "The algorithm adapts to observed rank and may remain useful when the lemma fails.",
+        "No training loss, memory figure or benchmark table is numerically refuted.",
+        "A weaker result may converge to the rank of the surviving eigenspace component."
+      ],
+      "response_status": "No scientific response recorded",
+      "public_journal_correction": "Unverified",
+      "original_wording": {
+        "study_claim": "El gradiente de la capa considerada tiende asintóticamente a rango uno.",
+        "consequence": "Dos direcciones igualmente importantes pueden persistir, debilitando la justificación para comprimir a una."
+      },
+      "error_type_label": "Mathematical claims and assumptions",
+      "included_in_citation_reach": true
+    },
+    {
+      "id": "L320023",
+      "title": "On a Connection Between Imitation Learning and RLHF",
+      "error_type": "theory",
+      "journal": "ICLR 2025",
+      "publication_date": "2025-04-24",
+      "doi": "",
+      "source_url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/acf4a08f67724e9d2de34099f57a9c25-Abstract-Conference.html",
+      "area": "Unclassified",
+      "severity": "High",
+      "study_claim": "Imitating the preferred response is equivalent to optimizing the preference-learning objective.",
+      "observation": "The proposed equivalence between RLHF and imitation of the chosen marginal fails even for exact Bradley–Terry preferences. The proof replaces a fixed reference with pair-specific references.",
+      "consequence": "The two objectives can choose different policies even when the preference model is exact.",
+      "citation_count": 23,
+      "citation_source": "Semantic Scholar",
+      "citation_url": "https://www.semanticscholar.org/paper/9b4ecc297389ca6753817ce3d3dfb3057c34ae76",
+      "citations_as_of": "2026-11-25",
+      "location": "Section 4.1, Equations 9-15, especially Equation 11 to Equation 12 and Proposition 4.1",
+      "evidence": [
+        "For one prompt, sample two responses independently from a uniform three-response reference. Use correctly specified Bradley-Terry rewards log(4), log(2), log(1).",
+        "The population BT reward fit recovers those reward differences. The unique beta=1 KL-regularized RLHF optimum is (4/7, 2/7, 1/7).",
+        "Exact enumeration gives the chosen-response marginal (59/135, 1/3, 31/135). It differs from RLHF by total variation 127/945.",
+        "Conditioning candidate pairs on being distinct still gives chosen=(22/45, 1/3, 8/45), differing by total variation 26/315.",
+        "The mismatch survives full support, infinite data, correct BT labels, and unrestricted reward and policy classes. A 100-response example yields total variation above 0.98.",
+        "Equation 11 uses a fixed reference. Equation 12 replaces it with a pair-dependent two-point reference. A biased two-sample log-partition approximation cannot establish the exact global equilibrium in Proposition 4.1."
+      ],
+      "limits": [
+        "High severity is confined to the central theoretical equivalence, which fails in the standard population setting.",
+        "The EBM reverse-KL distillation identity remains correct for a fixed target.",
+        "Special two-response distinct-pair cases can coincide.",
+        "The paper calls its partition estimate an approximation; this does not establish the exact proposition.",
+        "No empirical benchmark, trained checkpoint, or practical usefulness claim is refuted.",
+        "The separate rejected-response approximation is explicitly acknowledged by the paper and is not the accepted objection."
+      ],
+      "response_status": "No scientific response recorded",
+      "public_journal_correction": "Unverified",
+      "original_wording": {
+        "study_claim": "Imitar la respuesta preferida equivale a optimizar el objetivo de aprendizaje por preferencias.",
+        "observation": "La equivalencia central entre RLHF e imitación del marginal elegido falla con preferencias BT exactas. La demostración sustituye una referencia fija por referencias dependientes de cada pareja.",
+        "consequence": "Ambos objetivos pueden elegir políticas distintas incluso con preferencias descritas exactamente por el modelo."
+      },
+      "error_type_label": "Mathematical claims and assumptions",
+      "included_in_citation_reach": true
+    },
+    {
+      "id": "L320024",
+      "title": "Convergence of Muon with Newton-Schulz",
+      "error_type": "theory",
+      "journal": "ICLR 2026",
+      "publication_date": "2026-04-23",
+      "doi": "",
+      "source_url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/4c0129f1f7a036af5ed2409f1f9f8131-Abstract-Conference.html",
+      "area": "Unclassified",
+      "severity": "Medium",
+      "study_claim": "Newton–Schulz refinement in Muon achieves the uniform factor stated in the theorem.",
+      "observation": "Theorem 1's uniform factor depends on more than q. The published normalization introduces absolute scale dependence even at active condition number one.",
+      "consequence": "The rate also depends on the initial scale, even with condition number one.",
+      "citation_count": 63,
+      "citation_source": "OpenAlex",
+      "citation_url": "https://openalex.org/W7125960423",
+      "citations_as_of": "2026-11-25",
+      "location": "Algorithm 1 line 5; Theorems 1-2; Definition 3; Appendix B",
+      "evidence": [
+        "Theorem 1 claims a multiplicative factor depending only on fixed Newton-Schulz depth q.",
+        "For each T, let b=T^(-3/4), f(W)=(W11^2+b*W22^2)/2, and W0=diag(0,b^(-1/2)). Global operator-to-nuclear smoothness L=2 and initial gap D=1/2 are fixed.",
+        "Use deterministic gradients, fixed variance upper bound sigma=1 and batch size B=2T. The prescribed tuning gives beta=0 and eta=1/(2*sqrt(T)).",
+        "For kappa=2, q=1, the sole positive gradient singular value starts at g0=T^(-3/8). Algorithm 1 has alpha=max(1,||M||F)=1 and g_next=g*(1-eta*b*p2(g^2)).",
+        "Since p2(lambda)<=15/8, all t<T satisfy g_t>=T^(-3/8)*(1-(15/16)*T^(-1/4)). The average nuclear gradient is therefore Omega(T^(-3/8)).",
+        "The claimed displayed rate core is 2*T^(-1/2)+sqrt(2)*T^(-1). Their ratio grows unbounded as T^(1/8), contradicting a uniform q-only factor.",
+        "The active spectrum has condition number one. The missing dependence is absolute scale under the printed clamp; unconditional norm normalization would remove this particular example."
+      ],
+      "limits": [
+        "The construction refutes the uniform q-only factor and its unqualified complexity interpretation.",
+        "The objective family changes with T; this is a uniform nonasymptotic counterexample, not divergence of every fixed objective.",
+        "A spectral-margin-dependent statement may be repairable; Theorem 2 already exposes that dependence.",
+        "The objection applies to printed Algorithm 1 with alpha=max(1,||M||F), not every practical Muon implementation.",
+        "Pointwise Newton-Schulz contraction and empirical model benchmarks are not refuted.",
+        "Related literature already discusses relative conditioning; our accepted objection isolates absolute scale with active condition number one."
+      ],
+      "response_status": "No scientific response recorded",
+      "public_journal_correction": "Unverified",
+      "original_wording": {
+        "study_claim": "El refinamiento de Newton-Schulz en Muon alcanza el factor uniforme dado por el teorema.",
+        "observation": "El factor uniforme del Teorema 1 no depende solamente de q. La normalización publicada introduce dependencia de escala absoluta, incluso con condición activa igual a uno.",
+        "consequence": "La velocidad depende también de la escala inicial, incluso con número de condición uno."
+      },
+      "error_type_label": "Mathematical claims and assumptions",
+      "included_in_citation_reach": true
+    },
+    {
+      "id": "L320025",
+      "title": "MicroAdam: Accurate Adaptive Optimization with Low Space Overhead and Provable Convergence",
+      "error_type": "implementation",
+      "journal": "NeurIPS2024",
+      "publication_date": "2024-12-10",
+      "doi": "10.52202/079017-0001",
+      "source_url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/000f947dcaff8fbffcc3f53a1314f358-Abstract-Conference.html",
+      "area": "Unclassified",
+      "severity": "Medium",
+      "study_claim": "MicroAdam's convergence guarantee supports the released memory-efficient algorithm.",
+      "observation": "The guarantee requires unbiased quantization. The published and released algorithm uses biased deterministic rounding.",
+      "consequence": "The proof needs a different quantizer or a bound for the published one's bias.",
+      "citation_count": 42,
+      "citation_source": "OpenAlex",
+      "citation_url": "https://openalex.org/W4415799104",
+      "citations_as_of": "2026-11-25",
+      "location": "Algorithms1–3; Assumption2; Lemma1; Theorems1–2; historical CUDA quantizer",
+      "evidence": [
+        "Algorithm 2 uses deterministic floor((x-delta)/u+1/2). Historical PyPI1.1.3 CUDA code and current Python code retain nearest rounding.",
+        "Assumption 2 instead requires E[Q(x)]=x for every x; both main theorems invoke this assumption.",
+        "For four-bit x=(0,1/25,1), step1/15, Algorithm2 returns (0,1/15,1). Its deterministic expectation has bias2/75.",
+        "Lemma1 explicitly changes the quantizer to randomized rounding. Algorithm3 is the analytical algorithm, while Algorithm1 is implemented.",
+        "Consequently the stated theorems do not provide a convergence guarantee for the released deterministic error quantizer."
+      ],
+      "limits": [
+        "The theorem statements name Algorithm3; the accepted objection concerns their applicability to Algorithm1 and released MicroAdam.",
+        "No divergence, benchmark error, memory-measurement error, or invalidity of the randomized-variant theorem is demonstrated.",
+        "The rational control reproduces the mathematical quantization formula, not a full CUDA training run.",
+        "A new deterministic-compression proof or a stochastic-rounding implementation may repair the gap."
+      ],
+      "response_status": "No scientific response recorded",
+      "public_journal_correction": "Unverified",
+      "original_wording": {
+        "study_claim": "La garantía de convergencia de MicroAdam respalda el algoritmo de memoria reducida.",
+        "observation": "La garantía de convergencia exige un cuantizador insesgado. El algoritmo publicado y liberado usa redondeo determinista sesgado.",
+        "consequence": "La prueba necesita otro cuantizador o una cota para el sesgo del publicado."
+      },
+      "error_type_label": "Code and algorithm implementation",
+      "included_in_citation_reach": true
     }
   ],
   "citation_reach": {
@@ -16647,9 +17279,9 @@
         "citations": 9487
       },
       "theory": {
-        "papers": 84,
-        "with_count": 76,
-        "citations": 1272
+        "papers": 94,
+        "with_count": 86,
+        "citations": 2709
       },
       "reporting": {
         "papers": 16,
@@ -16667,9 +17299,9 @@
         "citations": 730
       },
       "implementation": {
-        "papers": 31,
-        "with_count": 31,
-        "citations": 1975
+        "papers": 33,
+        "with_count": 33,
+        "citations": 2116
       },
       "metrics": {
         "papers": 23,
@@ -16677,15 +17309,15 @@
         "citations": 3667
       },
       "dependent-samples": {
-        "papers": 49,
-        "with_count": 49,
-        "citations": 5852
+        "papers": 52,
+        "with_count": 52,
+        "citations": 6392
       }
     },
-    "included_papers": 296,
+    "included_papers": 311,
     "excluded_rectified_papers": 1,
-    "papers_with_count": 287,
-    "citations": 29532,
+    "papers_with_count": 302,
+    "citations": 31650,
     "sources": [
       "Crossref",
       "OpenAIRE",
