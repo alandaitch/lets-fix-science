@@ -1,11 +1,11 @@
 {
-  "snapshot_utc": "2026-12-05T23:25:45.941379+00:00",
-  "exported_utc": "2026-12-05T23:26:31.425596+00:00",
-  "count": 312,
+  "snapshot_utc": "2026-12-06T23:25:53.632829+00:00",
+  "exported_utc": "2026-12-06T23:26:39.196349+00:00",
+  "count": 319,
   "total_audited": 320,
   "pending_initial_sends": 0,
   "uncertain_initial_sends": 1,
-  "sent_awaiting_ten_days": 7,
+  "sent_awaiting_ten_days": 0,
   "method_note": "Independent AI-assisted audit. Observations are bounded and not editorial rulings.",
   "cases": [
     {
@@ -16324,6 +16324,420 @@
       },
       "error_type_label": "Implementación de código y algoritmos",
       "included_in_citation_reach": true
+    },
+    {
+      "id": "L320026",
+      "title": "Cal-DPO: Calibrated Direct Preference Optimization for Language Model Alignment",
+      "error_type": "theory",
+      "journal": "NeurIPS2024",
+      "publication_date": "2024-12-10",
+      "doi": "10.52202/079017-3630",
+      "source_url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/cf8b2205e39f81726a8d828ecbe00ad0-Abstract-Conference.html",
+      "area": "Sin clasificar",
+      "severity": "Media",
+      "study_claim": "Calibrar preferencias mediante Cal-DPO recupera el óptimo poblacional de aprendizaje por recompensas.",
+      "observation": "La pérdida poblacional depende del desplazamiento de recompensas. Su óptimo puede diferir del óptimo RLHF, incluso con recompensas exactas.",
+      "consequence": "Un desplazamiento constante de recompensas puede cambiar el óptimo de Cal-DPO.",
+      "citation_count": 88,
+      "citation_source": "OpenAlex",
+      "citation_url": "https://openalex.org/W4415795724",
+      "citations_as_of": "2026-11-25",
+      "location": "Definición1; Ecuaciones9 y13; párrafo siguiente: Teorema2",
+      "evidence": [
+        "Equation13 define un objetivo de población oráculo con calibración E_ref[(log(pi/ref)-r/beta)^2].",
+        "El verdadero KL-regularized RLHF satisfies óptimos log(pi_star/ref)=r/beta-logZ. Definición1 omits logZ y es factible en soporte completo solamente si Z=1.",
+        "Vamos. reference=(1/2,1/2), beta=1, rewards=(ln2,0). Entonces Z=3/2 y el RLHF óptimo tiene primera probabilidad2/3.",
+        "En ese óptimo, el derivado de término contrastante es cero, pero el derivado de calibración es (3/2)ln(3/2)>0. Por lo tanto, la Ecuación13 no comparte el óptimo global reclamado.",
+        "La evaluación directa da loss0.1077689416 at2/3 y0.0981944766 at0.6344077962. Se trata de un contraejemplo de población, independiente del tamaño o la capacidad de los datos.",
+        "Centrando ambas recompensas mediante logZ restante preserva el RLHF óptimo pero elimina el derivado no cero, identificando la condición de la recompra-normalización faltante."
+      ],
+      "limits": [
+        "El hallazgo aceptado es sólo la normalización de la recompensa orácula y el desajuste del optimismo común.",
+        "Theorem2 ya ha sido criticado públicamente por Pith a través de otro mecanismo; su amplia falsidad no se reclama novela.",
+        "No se refuta ningún punto de referencia empírico, mejora práctica o ejecución completa de la formación.",
+        "Un explícito Z=1 condición de galardón o objetivo de calibración centrado puede reparar este problema en particular.",
+        "El plus práctico/minus1/2 heurística objetivo tiene una teoría-a-ejecución separada, ya pública crítica y está excluida."
+      ],
+      "response_status": "Consulta enviada; sin evaluación científica registrada",
+      "public_journal_correction": "No verificada",
+      "original_wording": {
+        "location": "Definition1; Equations9 and13; paragraph following Theorem2",
+        "evidence": [
+          "Equation13 defines an oracle population objective with calibration E_ref[(log(pi/ref)-r/beta)^2].",
+          "The true KL-regularized RLHF optimum satisfies log(pi_star/ref)=r/beta-logZ. Definition1 omits logZ and is feasible on full support only if Z=1.",
+          "Let reference=(1/2,1/2), beta=1, rewards=(ln2,0). Then Z=3/2 and the RLHF optimum has first probability2/3.",
+          "At that optimum, the contrastive term derivative is zero, but the calibration derivative is (3/2)ln(3/2)>0. Thus Equation13 does not share the claimed global optimum.",
+          "Direct evaluation gives loss0.1077689416 at2/3 and0.0981944766 at0.6344077962. This is a population counterexample, independent of data size or capacity.",
+          "Centering both rewards by subtracting logZ preserves the RLHF optimum but removes the nonzero derivative, identifying the missing reward-normalization condition."
+        ],
+        "limits": [
+          "Accepted finding is only the oracle reward-normalization and common-optimum mismatch.",
+          "Theorem2 has already been publicly criticized by Pith through another mechanism; its broad falsity is not claimed novel.",
+          "No empirical benchmark, practical improvement, or full training run is refuted.",
+          "An explicit Z=1 reward-gauge condition or centered calibration target can repair this particular problem.",
+          "The practical plus/minus1/2 target heuristic has a separate, already-public theory-to-implementation criticism and is excluded."
+        ]
+      },
+      "error_type_label": "Afirmaciones y supuestos matemáticos",
+      "included_in_citation_reach": true
+    },
+    {
+      "id": "L320027",
+      "title": "LoRA Done RITE: Robust Invariant Transformation Equilibration for LoRA Optimization",
+      "error_type": "theory",
+      "journal": "ICLR2025 Oral",
+      "publication_date": "2025-04-24",
+      "doi": "",
+      "source_url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/bcbc0f660d2dde42f9d1d0ecb14a6f9a-Abstract-Conference.html",
+      "area": "Sin clasificar",
+      "severity": "Media",
+      "study_claim": "LoRA-RITE preserva la actualización efectiva al cambiar la parametrización de los factores.",
+      "observation": "La invariancia anunciada falla tras una pérdida de rango permitida por el algoritmo publicado. La prueba trata una pseudoinversa como inversa.",
+      "consequence": "Cuando un factor pierde rango, parametrizaciones equivalentes pueden producir actualizaciones distintas.",
+      "citation_count": 31,
+      "citation_source": "OpenAlex",
+      "citation_url": "https://openalex.org/W4404314198",
+      "citations_as_of": "2026-11-25",
+      "location": "Definición1; Ecuación13; Algoritmo1; Teorema2; ApéndiceA.4",
+      "evidence": [
+        "A0=B0=[e1,e2] en R3x2. G=[[1,0,1],[0,1,1],[0,1,0]], transformación R=diag(2,1), beta1=0,eta1=1/sqrt(3),eta2=.1. Use el objetivo lineal f(Z)=inner(G,Z).",
+        "Compare A0,B0 con A0R,B0R^-T. Ambos pares iniciales son de column-rank completo y representan el mismo peso.",
+        "El primer Algoritm 1 paso A1=[0,a],B1=[b,b],a=(0,1-1/sqrt(2),-1/sqrt(2)),b=((1-1/sqrt(3))/2,(1-1/sqrt(3))/2,-1/sqrt(3)).",
+        "El par transformado es exactamente A1R,B1R^-T. Ambos pares tienen rangos1/1. Sus estados de cero-momentum, segundos momentos y bases provienen de la misma historia correspondiente.",
+        "El segundo paso utiliza descomposiciones polares válidas con columnas ortonormales y pseudoinversos exactos únicos. Cada matriz inversa-cuadrón-raíz es positiva: mínimo eigenvalues0.56169 y0.51460.",
+        "Los dos productos finales difieren 0.0061192414693001830960607837394276687073047710731925 en la norma Frobenius, reproducida a 80digits. No hay humedad, límite de rango de precisión, tocástica, o comienzo cálido arbitrario.",
+        "Agente de métodos independientes reprodujo una opción adicional NumPy/SVD con discrepancia0.00580777. Diferentes terminaciones polares válidas cambian detalles pero no rescatan el teorema universal.",
+        "La identidad de prueba B*R_B^dagger=U_B falla en la deficiencia de rango: la expresión correcta contiene el proyector de soporte R_B*R_B^dagger."
+      ],
+      "limits": [
+        "El hallazgo primario aceptado se refiere a Teorema2 e impreso Algorithm1 después de la pérdida de rango.",
+        "La introducción llama a los factores rango-r; una restricción permanente de column-rank excluiría este ejemplo, pero Algorithm1 no preserva esa propiedad y Theorem2 no lo declara.",
+        "No se refuta ninguna referencia, resultado empírico de convergencia, o carrera original de entrenamiento JAX.",
+        "El repositorio público PyTorch es una reimplementación posterior y no se trata como el código experimental original.",
+        "Las dos opciones válidas de la compleción polar producen diferentes discrepancias numéricas, tanto contradiciendo la invariancia incondicional.",
+        "En el examen se mantiene la objeción separada Theorem1 de aprendizaje de características, pero no es necesaria para su aceptación."
+      ],
+      "response_status": "Consulta enviada; sin evaluación científica registrada",
+      "public_journal_correction": "No verificada",
+      "original_wording": {
+        "location": "Definition1; Equation13; Algorithm1; Theorem2; AppendixA.4",
+        "evidence": [
+          "A0=B0=[e1,e2] in R3x2. Set G=[[1,0,1],[0,1,1],[0,1,0]], transformation R=diag(2,1), beta1=0,eta1=1/sqrt(3),eta2=.1. Use the linear objective f(Z)=inner(G,Z).",
+          "Compare A0,B0 with A0R,B0R^-T. Both initial pairs are full-column-rank and represent the same weight.",
+          "The first Algorithm 1 step gives A1=[0,a],B1=[b,b],a=(0,1-1/sqrt(2),-1/sqrt(2)),b=((1-1/sqrt(3))/2,(1-1/sqrt(3))/2,-1/sqrt(3)).",
+          "The transformed pair is exactly A1R,B1R^-T. Both pairs have ranks1/1. Their zero-momentum states,second moments and bases come from the same corresponding history.",
+          "The second step uses valid polar decompositions with orthonormal columns and unique exact pseudoinverses. Every inverse-square-root matrix is positive definite: minimum eigenvalues0.56169 and0.51460.",
+          "The two final products differ by0.0061192414693001830960607837394276687073047710731925 in Frobenius norm, reproduced at80digits. There is no damping,finite-precision rank threshold,stochasticity,or arbitrary warm start.",
+          "Independent methods agent reproduced an additional NumPy/SVD choice with discrepancy0.00580777. Different valid polar completions change details but do not rescue the universal theorem.",
+          "The proof identity B*R_B^dagger=U_B fails at rank deficiency: the correct expression contains the support projector R_B*R_B^dagger."
+        ],
+        "limits": [
+          "The accepted primary finding concerns Theorem2 and printed Algorithm1 after rank loss.",
+          "The introduction calls the factors rank-r; a permanent full-column-rank restriction would exclude this example, but Algorithm1 does not preserve that property and Theorem2 does not state it.",
+          "No benchmark, empirical convergence result, or original JAX training run is refuted.",
+          "The public PyTorch repository is a later reimplementation and is not treated as the original experimental code.",
+          "The two valid polar-completion choices produce different numerical discrepancies, both contradicting unconditional invariance.",
+          "The separate Theorem1 feature-learning objection is retained in the review but is not needed for acceptance."
+        ]
+      },
+      "error_type_label": "Afirmaciones y supuestos matemáticos",
+      "included_in_citation_reach": true
+    },
+    {
+      "id": "L320028",
+      "title": "LoRA-One: One-Step Full Gradient Could Suffice for Fine-Tuning Large Language Models, Provably and Efficiently",
+      "error_type": "theory",
+      "journal": "ICML 2025 (Oral), PMLR 267:75513-75574",
+      "publication_date": "2025-07-13",
+      "doi": "",
+      "source_url": "https://proceedings.mlr.press/v267/zhang25ax.html",
+      "area": "Sin clasificar",
+      "severity": "Media",
+      "study_claim": "La inicialización de LoRA-One alcanza precisión arbitraria con suficientes muestras.",
+      "observation": "El teorema no lineal omite un sesgo poblacional persistente en su inicialización. Más muestras no permiten alcanzar la precisión arbitraria anunciada.",
+      "consequence": "Un sesgo persistente puede limitar la precisión incluso con muestras arbitrariamente grandes.",
+      "citation_count": 60,
+      "citation_source": "OpenAlex",
+      "citation_url": "https://openalex.org/W4407131679",
+      "citations_as_of": "2026-11-25",
+      "location": "Assumption 4.1 p6; Theorem 4.2 and Eq.10 p7; Lemma D.5 and Eqs.70-73 pp47-48; Theorem D.10 pp56-57.",
+      "evidence": [
+        "d=k=2, W_pre=I_2, Delta=delta*e2*e1^T, delta=0.01, r=r_star=1, kappa=1, gamma=2. Las entradas son de Gausian estándar; las etiquetas son de entrada ReLU de x^T(W_pre+Delta).",
+        "La primera columna es g=((delta-atan(delta))/(2*pi), delta*(pi-atan(delta))/(2*pi))^T. La segunda columna es exactamente cero.",
+        "Para cada muestra finita, el gradiente empírico tiene una segunda columna cero. Por lo tanto su rango es en la mayoría de una, y la inicialización espectral de rango uno produce A0B0=2*G_N exactamente. No hay error de truncación SVD.",
+        "2*E[G]-Delta tiene primera columna (delta-atan(delta))/pi, -delta*atan(delta)/pi)^T. Su norma Frobenius es 0.000031830104472092317852829526972040732115434629122541.",
+        "rho*sigma_min(Delta)=0.000001; el error de población real es 31.8301044720923 veces mayor.",
+        "Convergencia de ley fuerte G_N - E[G] implica la probabilidad de éxito del límite reclamado tiende a cero. 1-2*C*d*k*exp(epsilon^)2*N) tiende a uno por cada admisible fijo epsilon>0 y finito universal C.",
+        "Para cada fijo arbitrariamente pequeño delta>0 el error de la población sigue siendo estrictamente positivo. Elegir el rho más pequeño que el error relativo derrota a cualquier constante de pequeño salto oculto absoluto independiente de rho."
+      ],
+      "limits": [
+        "El hallazgo apunta a la garantía de inicialización teórica no lineal y su prefactor de convergencia.",
+        "No refuta los resultados lineal-model, los parámetros de referencia de estilo de lenguaje, o todas las posibles declaraciones de convergencia no lineal.",
+        "Una condición de cambio dependiente de los derechos humanos o una contribución explícita a los prejuicios de la población podría reparar el estado.",
+        "Si se permitiera que las constantes ocultas dependieran del rho, el contraexamplo identificaría una suposición perdida. La suposición impresa no tiene parámetro rho.",
+        "El código práctico normaliza el valor singular más grande y no es la inicialización espectral gamma=2 del teorema. No se reclama ningún fallo de implementación.",
+        "No se hace ninguna novedad global ni garantía prioritaria."
+      ],
+      "response_status": "Consulta enviada; sin evaluación científica registrada",
+      "public_journal_correction": "No verificada",
+      "original_wording": {
+        "evidence": [
+          "d=k=2, W_pre=I_2, Delta=delta*e2*e1^T, delta=0.01, r=r_star=1, kappa=1, gamma=2. Inputs are standard Gaussian; labels are entrywise ReLU of x^T(W_pre+Delta).",
+          "The first column is g=((delta-atan(delta))/(2*pi), delta*(pi-atan(delta))/(2*pi))^T. The second column is exactly zero.",
+          "For every finite sample, the empirical gradient has a zero second column. Thus its rank is at most one, and rank-one spectral initialization yields A0B0=2*G_N exactly. There is no SVD truncation error.",
+          "2*E[G]-Delta has first column ((delta-atan(delta))/pi, -delta*atan(delta)/pi)^T. Its Frobenius norm is 0.000031830104472092317852829526972040732115434629122541.",
+          "rho*sigma_min(Delta)=0.000001; the actual population error is 31.8301044720923 times larger.",
+          "Strong-law convergence G_N -> E[G] implies the success probability for the claimed bound tends to zero. The published lower bound 1-2*C*d*k*exp(-epsilon^2*N) tends to one for every fixed admissible epsilon>0 and finite universal C.",
+          "For every arbitrarily small fixed delta>0 the population error remains strictly positive. Choosing rho smaller than the relative error defeats any absolute hidden small-shift constant independent of rho."
+        ],
+        "limits": [
+          "The finding targets the nonlinear theoretical initialization guarantee and its convergence prefactor.",
+          "It does not refute the linear-model results, reported language-model benchmarks, or all possible nonlinear convergence statements.",
+          "A rho-dependent shift condition or an explicit population-bias contribution could repair the statement.",
+          "If hidden constants were allowed to depend on rho, the counterexample would identify a missing assumption. The printed assumption has no rho parameter.",
+          "The practical code normalizes the largest singular value and is not the theorem's gamma=2 spectral initialization. No implementation failure is claimed.",
+          "No global novelty or priority guarantee is made."
+        ]
+      },
+      "error_type_label": "Afirmaciones y supuestos matemáticos",
+      "included_in_citation_reach": true
+    },
+    {
+      "id": "L320029",
+      "title": "Cautious Optimizers: Improving Training with One Line of Code",
+      "error_type": "theory",
+      "journal": "ICLR2026",
+      "publication_date": "2026-04-23",
+      "doi": "",
+      "source_url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/ae03bdef276132fae089692445725635-Abstract-Conference.html",
+      "area": "Sin clasificar",
+      "severity": "Media",
+      "study_claim": "La regla cautelosa de optimización converge a un punto estacionario bajo las hipótesis publicadas.",
+      "observation": "El corolario de convergencia permite disipación temporal integrable. Un oscilador acotado satisface los supuestos y nunca alcanza el punto estacionario.",
+      "consequence": "Una trayectoria acotada puede oscilar indefinidamente pese a satisfacer esas hipótesis.",
+      "citation_count": 69,
+      "citation_source": "OpenAlex",
+      "citation_url": "https://openalex.org/W4405033002",
+      "citations_as_of": "2026-11-25",
+      "location": "System2; Corollary2.2; ApéndiceA.2 LaSalle proof",
+      "evidence": [
+        "System2 permite explícitamente monotone dependiente del tiempo Psi_t. Set L(w)=w^2/2,K(s)=s^2/2,Phi_t=0,Psi_t(z)=exp(-t)z.",
+        "Para cada t finito, z*Psi_t(z) es definitivo positivo y Psi_t(0)=0. H es suave y coercitivo.",
+        "Dinámica w_dot=-s,s_dot=w-exp(-t)s give H_dot=-exp(-t)s^2. Por lo tanto -2exp(-t)H<=H_dot<=0.",
+        "Producción de integración H(0)exp(-2(1-exp(-t)))H(t)<=H(0). Cada solución no cero está ligada y permanece separada del único punto estacionario (0,0).",
+        "Así, la primera cláusula de Corollary2.2 es falsa sin hipótesis adicionales de tiempo uniforme o autónomas. La revisión independiente también proporciona una prueba determinante de Liouville."
+      ],
+      "limits": [
+        "La conclusión aceptada apunta a la primera cláusula de Corollary2.2 en el marco explícito de tiempo-dependiente.",
+        "Esto no muestra el fracaso de AdamW, C-AdamW, o cualquier punto de referencia reportado.",
+        "Theorem2.1 sigue siendo una comparación de derivación condicional válida.",
+        "Root no confía en la afirmación del revisor de que phi idénticamente un satisfies cauteloso condiciones de máscara; no satisface la condición coordinada negativa.",
+        "El defecto alpha<1 desajuste y TheoremA.3 La objeción sigue siendo complementaria, innecesaria para su aceptación.",
+        "Hipótesis autónomas o disipantes uniformes podrían apoyar una declaración reparada."
+      ],
+      "response_status": "Consulta enviada; sin evaluación científica registrada",
+      "public_journal_correction": "No verificada",
+      "original_wording": {
+        "location": "System2; Corollary2.2; AppendixA.2 LaSalle proof",
+        "evidence": [
+          "System2 explicitly permits time-dependent monotone Psi_t. Set L(w)=w^2/2,K(s)=s^2/2,Phi_t=0,Psi_t(z)=exp(-t)z.",
+          "For every finite t, z*Psi_t(z) is positive definite and Psi_t(0)=0. H is smooth and coercive.",
+          "Dynamics w_dot=-s,s_dot=w-exp(-t)s give H_dot=-exp(-t)s^2. Therefore -2exp(-t)H<=H_dot<=0.",
+          "Integration yields H(0)exp(-2(1-exp(-t)))<=H(t)<=H(0). Every nonzero solution is bounded and remains separated from the only stationary point (0,0).",
+          "Thus the first clause of Corollary2.2 is false without additional time-uniform or autonomous hypotheses. The independent review also supplies a Liouville determinant proof."
+        ],
+        "limits": [
+          "The accepted finding targets the first clause of Corollary2.2 under the explicit time-dependent framework.",
+          "This does not show failure of AdamW, C-AdamW, or any reported benchmark.",
+          "Theorem2.1 remains a valid conditional derivative comparison.",
+          "Root does not rely on the reviewer assertion that phi identically one satisfies cautious mask conditions; it does not satisfy the negative-coordinate condition.",
+          "The default alpha<1 mismatch and TheoremA.3 objection remain supplementary, unnecessary for acceptance.",
+          "Autonomous or uniformly dissipative hypotheses could support a repaired statement."
+        ]
+      },
+      "error_type_label": "Afirmaciones y supuestos matemáticos",
+      "included_in_citation_reach": true
+    },
+    {
+      "id": "L320030",
+      "title": "MARS: Unleashing the Power of Variance Reduction for Training Large Models",
+      "error_type": "implementation",
+      "journal": "ICML 2025, PMLR 267:73553-73587",
+      "publication_date": "2025-07-13",
+      "doi": "",
+      "source_url": "https://proceedings.mlr.press/v267/yuan25f.html",
+      "area": "Sin clasificar",
+      "severity": "Media",
+      "study_claim": "La cota de convergencia de MARS describe la actualización publicada con reducción de varianza.",
+      "observation": "La demostración de convergencia omite el recorte del gradiente incluido en el algoritmo. Una cuadrática determinista contradice la cota publicada.",
+      "consequence": "El recorte aplicado puede invalidar esa cota incluso en una cuadrática determinista.",
+      "citation_count": 90,
+      "citation_source": "OpenAlex",
+      "citation_url": "https://openalex.org/W4404569804",
+      "citations_as_of": "2026-11-25",
+      "location": "Algorithm 1 p3, Sección3.1 tasa reclamada; TheoremB.5 p16; LemmaC.2; ApéndiceD.4 p23 muestra primero la igualdad. La versión actual arXiv renumera la prueba D.5.",
+      "evidence": [
+        "F(x)=f(x,xi)=x^2/2, con gradientes deterministas exactos y mínimo global F(0)=0.",
+        "x0=x1=100; H_t=2; L=rho=1; c=33; s=T=1000; sigma=1e-6; gamma_t=1; eta_t=(s+t)^(-1/3); beta_1,t=1-c*eta_(t-1)^2; beta_2,t=1-eta_(t-1)^6.",
+        "El oráculo gradiente es imparcial con la varianza cero, ligada por el sigma^ estrictamente positivo2. Cada objetivo de muestra es globalmente 1-smooth. H_t=2>rho=1. s>=8L^3/rho^3, c>=32L^2/rho^2+1, andT>=s. Todos los parámetros de impulso se encuentran en [0,1].",
+        "Clipping and m0=0 implicaciones imprevistas |m_t|<=1. Desde entonces eta_t<=0.1, la actualización del espejo cambia x por al menos0.05 por paso. Por consiguiente, todos los x_t>=50. En consecuencia,x_t)-m_t|>=49, por lo que el error cuadrado promedio de tiempo es al menos2401.",
+        "Para gamma=1, EquationC.2 da M_(t+1)=0. El lado derecho de TheoremB.5 Es 100.00000000002075, por debajo de 101. Por lo tanto, el nivel inferior analítico ya contradice el teorema.",
+        "Literal Algorithm1 produce un error promedio de ímpetu cuadrado5976.761050275126, ratio59.76761050273886 contra el límite publicado. Los gradientes corregidos permanecen entre55.9402 y 100, por lo que el clipping está activo en todo.",
+        "La primera igualdad mostrada del ApéndiceD.4 reemplaza el gradiente corregido corregido con su expresión no inclinada. Esa identidad es falsa para Algorithm1."
+      ],
+      "limits": [
+        "El algoritmo determinista exacto es concentrado, no la práctica sustitución estocástica de óxido de MARS.",
+        "Esto refuta el límite de error de tiempo finito mostrado y la prueba declarada para el algoritmo recortado.",
+        "No establece que el MARS nunca converge, ni refuta ningún parámetro de referencia del modelo de lenguaje.",
+        "Un análisis separado del clipping, o una condición explícita haciendo el clipping inactivo, puede reparar el teorema.",
+        "H_t=2 es un escalar fijo que satisface al teorema; no es un precondicionador patológico sin límites.",
+        "No se hace ninguna novedad global ni garantía prioritaria."
+      ],
+      "response_status": "Consulta enviada; sin evaluación científica registrada",
+      "public_journal_correction": "No verificada",
+      "original_wording": {
+        "location": "Algorithm 1 p3, Section3.1 claimed rate; TheoremB.5 p16; LemmaC.2; AppendixD.4 p23 first displayed equality. The current arXiv version renumbers the proof D.5.",
+        "evidence": [
+          "F(x)=f(x,xi)=x^2/2, with exact deterministic gradients and global minimum F(0)=0.",
+          "x0=x1=100; H_t=2; L=rho=1; c=33; s=T=1000; sigma=1e-6; gamma_t=1; eta_t=(s+t)^(-1/3); beta_1,t=1-c*eta_(t-1)^2; beta_2,t=1-eta_(t-1)^6.",
+          "The gradient oracle is unbiased with variance zero, bounded by the strictly positive sigma^2. Every sample objective is globally1-smooth. H_t=2>rho=1. s>=8L^3/rho^3, c>=32L^2/rho^2+1, andT>=s. All momentum parameters lie in[0,1].",
+          "Clipping and m0=0 imply |m_t|<=1. Since eta_t<=0.1, the mirror update changes x by at most0.05 per step. Therefore all relevant x_t>=50. Consequently |gradF(x_t)-m_t|>=49, so the time-averaged squared error is at least2401.",
+          "For gamma=1, EquationC.2 gives M_(t+1)=0. The right-hand side of TheoremB.5 is100.00000000002075, below101. Thus the analytic lower bound already contradicts the theorem.",
+          "Literal Algorithm1 produces average squared momentum error5976.761050275126, ratio59.76761050273886 versus the published bound. Corrected gradients remain between55.9402 and100, so clipping is active throughout.",
+          "The first displayed equality of AppendixD.4 replaces the clipped corrected gradient with its unclipped expression. That identity is false for Algorithm1."
+        ],
+        "limits": [
+          "The deterministic exact algorithm is targeted, not the practical MARS-approx stochastic substitution.",
+          "This refutes the displayed finite-time error bound and the stated proof for the clipped algorithm.",
+          "It does not establish that MARS never converges, nor refute any language-model benchmark.",
+          "A separate analysis of clipping, or an explicit condition making clipping inactive, may repair the theorem.",
+          "H_t=2 is a fixed scalar satisfying the theorem; it is not a pathological unbounded preconditioner.",
+          "No global novelty or priority guarantee is made."
+        ]
+      },
+      "error_type_label": "Implementación de código y algoritmos",
+      "included_in_citation_reach": true
+    },
+    {
+      "id": "L320031",
+      "title": "A Physics-Inspired Optimizer: Velocity Regularized Adam",
+      "error_type": "theory",
+      "journal": "ICLR2026",
+      "publication_date": "2026-04-23",
+      "doi": "",
+      "source_url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/480539500e94342afc37e89d90ba8e9a-Abstract-Conference.html",
+      "area": "Sin clasificar",
+      "severity": "Media",
+      "study_claim": "La condición de estabilidad garantiza una función común de Lyapunov para las actualizaciones.",
+      "observation": "La condición publicada no garantiza una función cuadrática común de Lyapunov. Dos matrices individualmente estables producen un producto inestable.",
+      "consequence": "Alternar matrices individualmente estables puede producir una trayectoria inestable.",
+      "citation_count": 7,
+      "citation_source": "OpenAlex",
+      "citation_url": "https://openalex.org/W4414801078",
+      "citations_as_of": "2026-11-25",
+      "location": "Theorem4.1; Equations13,19-22,27; Section4.3 arbitrary scalar switching",
+      "evidence": [
+        "Set beta=1/2,H=L=1,alpha0=5,alpha1=499,eta_min=1/100. La condición impresa de Schur es 5<6.",
+        "Las dos matrices de punto final permitidas son A(5)=[[-3/2,-5/2],[1/2,1/2]] y A(1/100)=[[199/200,-1/200],[1/2,1/2Ambos son individualmente Schur estable.",
+        "Su producto tiene característica de lambda^ polinomial2+(499/200)lambda+1/4, con radio espectral (499+sqrt(209001))/400=2.3904156793>1.",
+        "Cualquier forma cuadrática definitiva positiva que contrate ambos puntos finales también contrataría su producto. El producto refuta la afirmación cuadrática común de Lyapunov.",
+        "Ecuación21 silenciosamente requiere alfa0^2 L < 2(1+beta)eta_min, que se convierte en 25<.03 aquí y no sigue de la condición de teorema.",
+        "El artículo 4.3 afirma explícitamente que el cambio de escalar arbitrario es seguro bajo la condición impresa de Schur; el producto exacto refuta esa distinción."
+      ],
+      "limits": [
+        "La secuencia de conmutación de endpoint no se afirma que sea generada por una trayectoria estatal en particular.",
+        "El contraejemplo refuta directamente las afirmaciones declaradas del CQLF y las reclamaciones arbitrarias.",
+        "No establece la divergencia de la implementación de VRAdam liberada.",
+        "No pone en duda los valores de referencia notificados.",
+        "Más tarde 2026 estudios de preimpresión VRAdam más allá del borde, pero no identifica este contraejemplo de sistema conmutado por subedge.",
+        "Root no reclama la alternancia inestable de endpoint es generada por la puerta dependiente del estado.",
+        "El teorema de convergencia estocástica separada está fuera de esta objeción."
+      ],
+      "response_status": "Consulta enviada; sin evaluación científica registrada",
+      "public_journal_correction": "No verificada",
+      "original_wording": {
+        "evidence": [
+          "Set beta=1/2,H=L=1,alpha0=5,alpha1=499,eta_min=1/100. The printed Schur condition is 5<6.",
+          "The two allowed endpoint matrices are A(5)=[[-3/2,-5/2],[1/2,1/2]] and A(1/100)=[[199/200,-1/200],[1/2,1/2]]. Both are individually Schur stable.",
+          "Their product has characteristic polynomial lambda^2+(499/200)lambda+1/4, with spectral radius (499+sqrt(209001))/400=2.3904156793>1.",
+          "Any positive-definite quadratic form contracting both endpoints would also contract their product. The product disproves the common quadratic Lyapunov claim.",
+          "Equation21 silently requires alpha0^2 L < 2(1+beta)eta_min, which becomes 25<.03 here and does not follow from the theorem condition.",
+          "Section4.3 explicitly claims arbitrary scalar switching is safe under the printed Schur condition; the exact product refutes that distinction."
+        ],
+        "limits": [
+          "The endpoint switching sequence is not claimed to be generated by one particular state trajectory.",
+          "The counterexample directly refutes the stated CQLF and arbitrary-switching claims.",
+          "It does not establish divergence of the released VRAdam implementation.",
+          "It does not challenge the reported benchmark values.",
+          "A later 2026 preprint studies VRAdam beyond the edge, but does not identify this below-edge switched-system counterexample.",
+          "Root does not claim the unstable endpoint alternation is generated by the state-dependent gate.",
+          "The separate stochastic convergence theorem is outside this objection."
+        ]
+      },
+      "error_type_label": "Afirmaciones y supuestos matemáticos",
+      "included_in_citation_reach": true
+    },
+    {
+      "id": "L320032",
+      "title": "Second-Order Fine-Tuning without Pain for LLMs: A Hessian Informed Zeroth-Order Optimizer",
+      "error_type": "theory",
+      "journal": "ICLR2025",
+      "publication_date": "2025-04-24",
+      "doi": "",
+      "source_url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/6bf82cc56a5fa0287c438baa8be65a70-Abstract-Conference.html",
+      "area": "Sin clasificar",
+      "severity": "Media",
+      "study_claim": "El teorema acota el efecto acumulado del ruido durante el ajuste de segundo orden.",
+      "observation": "El teorema central pierde un factor T al sumar el ruido. Una cuadrática exacta supera 863 veces la cota publicada.",
+      "consequence": "En la cuadrática analizada, el error supera la cota publicada por un factor de 863.",
+      "citation_count": 84,
+      "citation_source": "Semantic Scholar",
+      "citation_url": "https://www.semanticscholar.org/paper/1dd7abaa839bc69b27bc5bdeb99a8e65ba47feff",
+      "citations_as_of": "2026-11-25",
+      "location": "Theorem3.2 Equations7-8; ApéndiceB summation and uniform-output bound",
+      "evidence": [
+        "Theorem3.2 Equation7 incluye ruido 2 eta^2 L(tr(Sigma_t)+beta_u)sigma^2 a cada paso. ApéndiceB resume los pasos T pero conserva esta contribución sólo una vez.",
+        "Definición de dimensión1, pérdida de muestras ell(theta;xi)=(theta-xi)^2/2 con independiente Rademacher xi, Sigma_t=1,b=1Todas las suposicionesB1-B3 sostienen.",
+        "Inicializar theta1=theta*=0. Para cada mu positivo, el estimador central-diferencia es exactamente (theta-xi)u^2; el proceso es independiente de mu.",
+        "Con eta=1/(16 sqrt(T)), a_t=E theta_t^2 satisfies a_(t+1)=(1-2eta+3eta^2)a_t+3eta^2 y a1=0.",
+        "Para T10000 el gradiente cuadrado exacto esperado a la salida uniforme equivale a .00086323918911848, frente a Equation8 consolidado .000001 como mu acerca0. La relación is863.239.",
+        "Una forma cerrada independiente y un límite inferior racional exacto confirman la contradicción sin simulación.",
+        "Constant Sigma es admitido directamente porB3 y por la constante original0 Hessian-smoothing scheduler."
+      ],
+      "limits": [
+        "El término estocástico corregido se descompone como O(T^-1/2).",
+        "El error no muestra las inmersiones de HiZOO.",
+        "El error no impugna los parámetros de referencia de LLM notificados.",
+        "Un seguimiento de 2026 critica a otra inconsistencia de Hessian-update.",
+        "El orden general O(T^-1/2) permanece cuando la suboptimidad inicial es no cero.",
+        "El error aceptado es la contribución estocástica falsamente menor, no una reclamación de convergencia ausente.",
+        "No se reprodujeron las configuraciones de actualización de Hessian."
+      ],
+      "response_status": "Consulta enviada; sin evaluación científica registrada",
+      "public_journal_correction": "No verificada",
+      "original_wording": {
+        "location": "Theorem3.2 Equations7-8; AppendixB summation and uniform-output bound",
+        "evidence": [
+          "Theorem3.2 Equation7 includes noise 2 eta^2 L(tr(Sigma_t)+beta_u)sigma^2 at each step. AppendixB sums T steps but retains this contribution only once.",
+          "Set dimension1, sample loss ell(theta;xi)=(theta-xi)^2/2 with independent Rademacher xi, Sigma_t=1,b=1,Gaussian directions. All assumptionsB1-B3 hold.",
+          "Initialize theta1=theta*=0. For every positive mu, the central-difference estimator is exactly (theta-xi)u^2; the process is independent of mu.",
+          "With eta=1/(16 sqrt(T)), a_t=E theta_t^2 satisfies a_(t+1)=(1-2eta+3eta^2)a_t+3eta^2 and a1=0.",
+          "For T10000 the exact expected squared gradient at uniform output equals .00086323918911848, versus Equation8 bound .000001 as mu approaches0. The ratio is863.239.",
+          "An independent closed form and an exact rational lower bound confirm the contradiction without simulation.",
+          "Constant Sigma is admitted directly byB3 and by the original constant0 Hessian-smoothing scheduler."
+        ],
+        "limits": [
+          "The corrected stochastic term decays as O(T^-1/2).",
+          "The error does not show HiZOO diverges.",
+          "The error does not challenge reported LLM benchmarks.",
+          "A 2026 follow-up criticizes another Hessian-update inconsistency.",
+          "The overall O(T^-1/2) order remains when initial suboptimality is nonzero.",
+          "The accepted error is the falsely smaller stochastic contribution, not a claim of absent convergence.",
+          "The benchmark Hessian-updating configurations were not reproduced."
+        ]
+      },
+      "error_type_label": "Afirmaciones y supuestos matemáticos",
+      "included_in_citation_reach": true
     }
   ],
   "citation_reach": {
@@ -16334,9 +16748,9 @@
         "citations": 9487
       },
       "theory": {
-        "papers": 94,
-        "with_count": 86,
-        "citations": 2709
+        "papers": 100,
+        "with_count": 92,
+        "citations": 3048
       },
       "reporting": {
         "papers": 16,
@@ -16354,9 +16768,9 @@
         "citations": 730
       },
       "implementation": {
-        "papers": 33,
-        "with_count": 33,
-        "citations": 2116
+        "papers": 34,
+        "with_count": 34,
+        "citations": 2206
       },
       "metrics": {
         "papers": 23,
@@ -16369,10 +16783,10 @@
         "citations": 6392
       }
     },
-    "included_papers": 311,
+    "included_papers": 318,
     "excluded_rectified_papers": 1,
-    "papers_with_count": 302,
-    "citations": 31650,
+    "papers_with_count": 309,
+    "citations": 32079,
     "sources": [
       "Crossref",
       "OpenAIRE",
