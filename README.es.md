@@ -38,7 +38,7 @@ Cada estado describe el seguimiento **sin reproducir correspondencia privada**.
 “Sin evaluación científica registrada” indica ausencia de respuesta sustantiva en nuestros registros.
 Las respuestas automáticas, entregas fallidas y contactos cerrados se distinguen expresamente.
 
-Avance científico de las fichas públicas al **2026-12-07**.
+Avance científico de las fichas públicas al **2026-12-08**.
 Cada ficha conserva el detalle del intercambio y su fundamento.
 
 - Observación abierta · 309

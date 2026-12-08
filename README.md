@@ -26,7 +26,7 @@ Each record gives the paper’s claim, the observation, what could change and it
 
 Contact status summarizes the exchange without publishing private correspondence. An acknowledged limitation concerns the specific observation. An announced correction still requires verification. A verified code patch confirms a change to that code. Author silence leaves the scientific question open.
 
-### Scientific status on 2026-12-07
+### Scientific status on 2026-12-08
 
 - Open observation · 309
 - Technical feedback · 5

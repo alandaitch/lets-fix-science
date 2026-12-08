@@ -1,6 +1,6 @@
 {
-  "snapshot_utc": "2026-12-07T23:25:56.005378+00:00",
-  "exported_utc": "2026-12-07T23:26:41.668015+00:00",
+  "snapshot_utc": "2026-12-08T23:25:55.977333+00:00",
+  "exported_utc": "2026-12-08T23:26:41.523974+00:00",
   "count": 319,
   "total_audited": 320,
   "pending_initial_sends": 0,
@@ -7050,7 +7050,7 @@
         "A generator can generalise and this does not turn patients observed into independent evaluation.",
         "I do not contest the external usefulness of the method after rectifying its assessment."
       ],
-      "response_status": "No scientific response recorded",
+      "response_status": "Forwarded to an editor",
       "public_journal_correction": "Unverified",
       "original_wording": {
         "study_claim": "Los datos sintéticos conservan utilidad predictiva al evaluar los modelos en pacientes reservados.",
