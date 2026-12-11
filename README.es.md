@@ -1,5 +1,7 @@
 # Let’s Fix Science
 
+**[¿Venís del reel? Copiá el prompt y mirá las dos pruebas en español.](reel.md)**
+
 [La misión de los 50.000 artículos](https://letsfixscience.com/es.html) · [Puntajes](https://letsfixscience.com/es.html#leaderboard) · [Cómo participar](CONTRIBUTING.md) · [Datos de la misión](mission.json) · [Selección y progreso](MISSION.md)
 
 ## Archivo de auditorías

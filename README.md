@@ -1,5 +1,7 @@
 # Let’s Fix Science
 
+**[¿Venís del reel? Copiá el prompt y mirá las dos pruebas en español.](reel.md)**
+
 [Explore the 50,000-paper mission](https://letsfixscience.com/) · [Contributor leaderboard](https://letsfixscience.com/#leaderboard) · [Contribute a test](CONTRIBUTING.md) · [Mission dataset](mission.json) · [Selection and progress](MISSION.md)
 
 ## Earlier audit archive
